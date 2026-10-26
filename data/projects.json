@@ -20,6 +20,27 @@
     }
   },
   {
+    "startedAt": "2026-03-01",
+    "image": ["/projects/datapilot/1.png"],
+    "title": "DataPilot",
+    "subtitle": "Capstone Project, PUC Minas",
+    "description": "DataPilot is a self-hosted web app for exploring, editing and monitoring PostgreSQL databases. It pairs a spreadsheet-like data editor with Pilot, an AI assistant that answers questions in natural language by reading the schema and running read-only queries, and dashboards that keep those answers in view. I built it with Arthur Ferreira Costa as our Software Engineering capstone project.",
+    "skills": [
+      "TypeScript",
+      "React",
+      "Fastify",
+      "tRPC",
+      "PostgreSQL",
+      "Drizzle ORM",
+      "AI SDK",
+      "TailwindCSS",
+      "Docker"
+    ],
+    "urls": {
+      "specialPage": "/projects/datapilot"
+    }
+  },
+  {
     "startedAt": "2025-01-01",
     "endedAt": "2025-12-31",
     "image": ["/projects/pollmodoro/1.png"],

@@ -13,6 +13,7 @@ export const RESUME_PDF_FILENAME = "luca-azalim-resume.pdf";
 
 export const PROJECT_PAGE_SLUGS = [
   "90ti-docs",
+  "datapilot",
   "minecraft-server-census",
   "pollmodoro",
 ]; // Projects with special pages
