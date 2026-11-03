@@ -15,14 +15,14 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Minecraft Server Census - Luca Azalim",
     description:
-      "A public dashboard that pings thousands of Minecraft Java Edition servers every 10 minutes, counts each server once, and runs on a single small VM.",
+      "A public dashboard that pinged thousands of Minecraft Java Edition servers every 10 minutes and counted each server once, on a single small VM. Now shut down, with open source code and data.",
     url: BASE_URL + ROUTES.projects("minecraft-server-census"),
     type: "website",
   },
   twitter: {
     title: "Minecraft Server Census - Luca Azalim",
     description:
-      "A public dashboard that pings thousands of Minecraft Java Edition servers every 10 minutes, counts each server once, and runs on a single small VM.",
+      "A public dashboard that pinged thousands of Minecraft Java Edition servers every 10 minutes and counted each server once, on a single small VM. Now shut down, with open source code and data.",
   },
 };
 
@@ -40,12 +40,30 @@ export default function Page() {
         <ProjectSection>
           <h2>Summary</h2>
           <p>
-            Minecraft Server Census is a personal project that pings thousands
-            of public Minecraft Java Edition servers every 10 minutes and turns
+            Minecraft Server Census is a personal project that pinged thousands
+            of public Minecraft Java Edition servers every 10 minutes and turned
             the answers into a public dashboard: players online now and over
             time, the busiest servers, per-country views, and a page for every
             server with its player history, accepted client versions, software
             and hosting details.
+          </p>
+          <p>
+            The public dashboard ran from September to November 2026 and is now
+            shut down. The{" "}
+            <a
+              href="https://github.com/lucaazalim/minecraft-server-census"
+              target="_blank"
+            >
+              source code
+            </a>{" "}
+            is open, so anyone can host their own instance, and the{" "}
+            <a
+              href="https://github.com/lucaazalim/minecraft-server-census/releases/tag/data-2026-11-03"
+              target="_blank"
+            >
+              full database it collected
+            </a>{" "}
+            (about 37 million pings of 4,929 servers) is available for download.
           </p>
           <div className="flex justify-between gap-5">
             <div>
@@ -66,8 +84,11 @@ export default function Page() {
               <h4>LINKS</h4>
               <ul>
                 <li>
-                  <a href="https://census.azal.im" target="_blank">
-                    Live dashboard
+                  <a
+                    href="https://github.com/lucaazalim/minecraft-server-census/releases/tag/data-2026-11-03"
+                    target="_blank"
+                  >
+                    Data archive
                   </a>
                 </li>
                 <li>
@@ -229,7 +250,7 @@ export default function Page() {
           </ul>
           <p>
             The result is a full sweep of almost 5,000 hostnames in about a
-            minute, on a machine that costs just a few dollars a month.
+            minute, on a machine that cost just a few dollars a month.
           </p>
         </ProjectSection>
         <ProjectSection>

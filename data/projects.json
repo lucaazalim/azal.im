@@ -1,10 +1,11 @@
 [
   {
     "startedAt": "2026-09-01",
+    "endedAt": "2026-11-02",
     "image": ["/projects/minecraft-server-census/1.png"],
     "title": "Minecraft Server Census",
     "subtitle": "Personal project",
-    "description": "Minecraft Server Census pings thousands of public Minecraft Java Edition servers every 10 minutes and shows how many people are playing, where, and on which servers. It detects hostnames that point to the same server so each one is counted once, and runs as a single Node.js process with SQLite on a small VM.",
+    "description": "Minecraft Server Census pinged thousands of public Minecraft Java Edition servers every 10 minutes and showed how many people were playing, where, and on which servers. It detected hostnames that point to the same server so each one was counted once, and ran as a single Node.js process with SQLite on a small VM. The public instance was shut down in November 2026; the code is open source and the collected data is available for download.",
     "skills": [
       "TypeScript",
       "Node.js",
@@ -15,7 +16,6 @@
     ],
     "urls": {
       "specialPage": "/projects/minecraft-server-census",
-      "live": "https://census.azal.im",
       "sourceCode": "https://github.com/lucaazalim/minecraft-server-census"
     }
   },
