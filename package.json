@@ -11,7 +11,7 @@
     "start": "next start",
     "lint": "oxlint",
     "test": "vitest run",
-    "typecheck": "tsc --noEmit",
+    "typecheck": "next typegen && tsc --noEmit",
     "resume:pdf": "next build && tsx scripts/build-resume-pdf.ts"
   },
   "dependencies": {

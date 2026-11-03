@@ -26,7 +26,7 @@ npm run dev        # start dev server (Turbopack)
 npm run build      # production build
 npm run start      # serve production build
 npm run lint       # oxlint (Next.js, React, jsx-a11y and import rules)
-npm run typecheck  # tsc --noEmit (TypeScript 7 native compiler)
+npm run typecheck  # next typegen (writes next-env.d.ts + route types), then tsc --noEmit (TypeScript 7 native compiler)
 npm test           # vitest run
 npm run resume:pdf # build, then print /resume to public/resume/<pdf> with local Chrome
 ```
