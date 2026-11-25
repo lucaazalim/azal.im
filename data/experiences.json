@@ -1,50 +1,7 @@
 [
   {
     "type": "position",
-    "title": "Senior Product Engineer",
-    "company": {
-      "name": "OneRail",
-      "url": "https://www.onerail.com",
-      "description": "Final-mile delivery orchestration platform based in Orlando, Florida."
-    },
-    "employmentType": "indirect-contract",
-    "startDate": "2025-07",
-    "endDate": null,
-    "location": {
-      "name": "Orlando, United States",
-      "type": "remote"
-    },
-    "description": {
-      "full": {
-        "paragraphs": [
-          "Built and continue to evolve Freight Audit & Pay, OneRail’s platform for shipper and logistics provider invoicing and dispute management. The platform handles invoicing for millions of deliveries each month, with individual invoices containing hundreds of thousands of delivery records. Engaged full-time through Limestone Digital."
-        ],
-        "highlights": [
-          "Joined a two-engineer team that pioneered end-to-end application development with AI at OneRail. The pilot’s results helped inform the company’s decision to adopt AI as a core engineering tool across all teams.",
-          "Drive product discovery and technical delivery with product stakeholders, technical leaders, and internal auditors. Facilitate requirements discussions, clarify business constraints, and propose improvements informed by direct feedback from internal and external users.",
-          "Design and maintain distributed services in .NET 10 and Node.js, alongside a React frontend, integrating MySQL, PostgreSQL, and Snowflake. Develop asynchronous processing and background jobs for invoice population, data synchronization, cost updates, and approval workflows.",
-          "Solve scalability challenges across data processing, invoice generation, and retrieval, making millions of delivery records accessible through the application.",
-          "Serve as a main maintainer of the shared .NET monorepo, improving CI/CD pipelines, automating SDK generation, and developing shared libraries used across teams.",
-          "Collaborate with solution architects, team leads, and engineers across the United States, Poland, Colombia, and other European locations to align architecture, engineering patterns, and integrations. Work entirely in English."
-        ]
-      },
-      "concise": "Build and evolve **Freight Audit & Pay**, OneRail’s invoicing and dispute management platform, which processes **millions of deliveries** each month. Design distributed services in **.NET 10** and **Node.js** with a **React** frontend over MySQL, PostgreSQL, and Snowflake, solving the scalability challenges of making millions of delivery records accessible in the application. Main maintainer of the shared .NET monorepo and its **CI/CD** pipelines, and part of the **two-engineer team** that pioneered AI-assisted development at OneRail. Engaged full-time through Limestone Digital."
-    },
-    "skills": [
-      "C#",
-      ".NET",
-      "TypeScript",
-      "Node.js",
-      "React",
-      "PostgreSQL",
-      "Snowflake",
-      "Apache Kafka",
-      "Distributed Systems"
-    ]
-  },
-  {
-    "type": "position",
-    "title": "AI Productivity Lead",
+    "title": "Lead Software Engineer",
     "company": {
       "name": "Limestone Digital",
       "url": "https://limestonedigital.com",
@@ -60,22 +17,36 @@
     "description": {
       "full": {
         "paragraphs": [
-          "Lead AI-augmented engineering and productivity initiatives for 28 contractors assigned to OneRail, Limestone Digital’s largest client. Hold this part-time leadership role alongside my full-time engineering engagement at OneRail."
+          "Lead engineering work for Limestone Digital’s largest client, a US logistics technology company. On the client side, I lead the team behind its invoicing and dispute management platform, which handles invoicing for millions of deliveries each month. On the Limestone side, I lead AI-augmented engineering and productivity for the 28 Limestone engineers working with that client, and support the company’s hiring and technical pre-sales."
         ],
         "highlights": [
-          "Serve as a key resource for AI-augmented software engineering, helping engineers explore, evaluate, and apply AI-assisted approaches to everyday development challenges.",
-          "Define adoption and productivity strategies grounded in conversations with contractors, addressing technical blockers, development practices, team collaboration, and client policies.",
+          "Built and continue to evolve the client’s platform for shipper and logistics provider invoicing and dispute management. Individual invoices contain hundreds of thousands of delivery records.",
+          "Drive product discovery and technical delivery with product stakeholders, technical leaders, and internal auditors. Facilitate requirements discussions, clarify business constraints, and propose improvements informed by direct feedback from internal and external users.",
+          "Design and maintain distributed services in .NET 10 and Node.js, alongside a React frontend, integrating MySQL, PostgreSQL, and Snowflake. Develop asynchronous processing and background jobs for invoice population, data synchronization, cost updates, and approval workflows, and solve the scalability challenges of making millions of delivery records accessible through the application.",
+          "Serve as a main maintainer of the client’s shared .NET monorepo, improving CI/CD pipelines, automating SDK generation, and developing shared libraries used across teams.",
+          "Was part of the two-engineer team that pioneered end-to-end application development with AI at the client. The pilot’s results helped inform the decision to adopt AI as a core engineering tool across all of its teams.",
+          "Serve as the go-to resource for AI-augmented software engineering across the Limestone team, helping engineers apply AI-assisted approaches to everyday development challenges and defining adoption strategies grounded in conversations with them about technical blockers, development practices, team collaboration, and client policies.",
           "Partner with Limestone’s COO and Project Manager in weekly reviews to assess productivity reports, prioritize improvements, and translate findings into changes to engineering workflows.",
-          "Support technical pre-sales alongside Limestone’s C-level executives, participating in meetings with prospective clients. Create and deliver presentations explaining the company’s approach to AI-augmented engineering, connect that approach to clients’ software delivery goals, and answer questions from their technical teams.",
-          "Conducted technical interviews with more than 130 engineers over the past year, covering backend and frontend development as well as practical AI proficiency and mindset toward AI-augmented engineering."
+          "Support technical pre-sales alongside Limestone’s C-level executives, presenting the company’s approach to AI-augmented engineering to prospective clients and answering questions from their technical teams.",
+          "Conducted technical interviews with more than 130 engineers over the past year, covering backend and frontend development as well as practical AI proficiency.",
+          "Collaborate with solution architects, team leads, and engineers across the United States, Poland, Colombia, and other European locations. Work entirely in English."
         ]
       },
-      "concise": "Lead **AI-augmented engineering** and productivity initiatives for **28 contractors** assigned to OneRail, Limestone Digital’s largest client, alongside my full-time engagement at OneRail. Help engineers apply AI-assisted approaches to everyday development challenges, partner with the **COO** in weekly productivity reviews, and support **technical pre-sales** by presenting the company’s AI-augmented engineering approach to prospective clients. Conducted technical interviews with **130+ engineers** over the past year."
+      "concise": "Lead engineering work for Limestone Digital’s largest client, a US logistics technology company. Lead the team behind its invoicing and dispute management platform, which handles **millions of deliveries** each month, designing distributed services in **.NET 10** and **Node.js** with a **React** frontend over MySQL, PostgreSQL, and Snowflake, and maintaining the shared .NET monorepo and its **CI/CD** pipelines. Lead **AI-augmented engineering** and productivity for the **28 Limestone engineers** on the account, partner with the **COO** in weekly productivity reviews, support **technical pre-sales**, and conducted technical interviews with **130+ engineers** over the past year."
     },
     "skills": [
+      "C#",
+      ".NET",
+      "TypeScript",
+      "Node.js",
+      "React",
+      "PostgreSQL",
+      "Snowflake",
+      "Apache Kafka",
+      "Distributed Systems",
       "AI-Augmented Engineering",
-      "Developer Productivity",
       "Technical Leadership",
+      "Developer Productivity",
       "Technical Pre-sales",
       "Technical Interviewing"
     ]

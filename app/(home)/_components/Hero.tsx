@@ -56,16 +56,15 @@ export default function Hero() {
             architecture, delivery, and iteration.
           </p>
           <p>
-            At <Company href="https://www.onerail.com">OneRail</Company>, I
-            built and continue to evolve the invoicing platform behind{" "}
-            <Highlight>millions of deliveries</Highlight> each month, driving
-            both product discovery and technical delivery. I also lead
-            AI-augmented engineering initiatives for{" "}
-            <Highlight>28 contractors</Highlight> at{" "}
+            At{" "}
             <Company href="https://limestonedigital.com">
               Limestone Digital
             </Company>
-            .
+            , I lead the team behind a US client&apos;s invoicing platform for{" "}
+            <Highlight>millions of deliveries</Highlight> each month, driving
+            both product discovery and technical delivery. I also lead
+            AI-augmented engineering for the <Highlight>28 engineers</Highlight>{" "}
+            we have on that account.
           </p>
           <p>
             Before that, I founded{" "}
