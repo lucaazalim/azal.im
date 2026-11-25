@@ -63,8 +63,8 @@ export default function Hero() {
             , I lead the team behind a US client&apos;s invoicing platform for{" "}
             <Highlight>millions of deliveries</Highlight> each month, driving
             both product discovery and technical delivery. I also lead
-            AI-augmented engineering for the <Highlight>28 engineers</Highlight>{" "}
-            we have on that account.
+            AI-augmented engineering for the{" "}
+            <Highlight>20+ engineers</Highlight> we have on that account.
           </p>
           <p>
             Before that, I founded{" "}
