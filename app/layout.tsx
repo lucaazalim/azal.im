@@ -136,7 +136,7 @@ export default function RootLayout({
           <GoogleAnalytics gaId="G-1PK2PWGZCQ" />
           <Script
             defer
-            src="https://cloud.umami.is/script.js"
+            src="https://umami.azal.im/s.js"
             data-website-id="f2fe2e82-8811-4558-a838-47c17f3ea936"
           />
         </head>
