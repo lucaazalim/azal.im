@@ -15,6 +15,7 @@ export const PROJECT_PAGE_SLUGS = [
   "90ti-docs",
   "minecraft-server-census",
   "pollmodoro",
+  "skyblock",
 ]; // Projects with special pages
 
 export type ProjectSlug = (typeof PROJECT_PAGE_SLUGS)[number];

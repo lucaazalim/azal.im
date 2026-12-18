@@ -1,5 +1,26 @@
 [
   {
+    "startedAt": "2019-06-01",
+    "endedAt": "2026-12-14",
+    "image": ["/projects/skyblock/thumbnail.jpg"],
+    "title": "Rede Sky Skyblock",
+    "subtitle": "Rede Sky",
+    "description": "Skyblock was Rede Sky's take on Hypixel SkyBlock, adapted for Brazilian players: an RPG with 313 custom items, minions and a shared hub, where about 860,000 players created 976,000 islands. Islands were stored in the Slime format and loaded on demand across dozens of servers. In 2026 I brought them back with a website where former players can walk around their old islands in the browser.",
+    "skills": [
+      "Java",
+      "MongoDB",
+      "Redis",
+      "Linux",
+      "JavaScript",
+      "Three.js",
+      "Fly.io"
+    ],
+    "urls": {
+      "specialPage": "/projects/skyblock",
+      "live": "https://skyblock.redesky.com"
+    }
+  },
+  {
     "startedAt": "2026-09-01",
     "endedAt": "2026-11-02",
     "image": ["/projects/minecraft-server-census/1.png"],
