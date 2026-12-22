@@ -11,5 +11,7 @@
   "images": { "binding": "IMAGES" },
   // The contact form's emails (app/api/contact). CONTACT_EMAIL is a Worker secret.
   "send_email": [{ "name": "EMAIL", "allowed_sender_addresses": ["contact@mail.azal.im"] }],
+  // azal.im is a Workers custom domain; www.azal.im redirects to it (zone redirect rule).
+  "routes": [{ "pattern": "azal.im", "custom_domain": true }],
   "observability": { "enabled": true }
 }
