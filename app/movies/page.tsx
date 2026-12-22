@@ -4,6 +4,7 @@ import PageHeaderTitle from "@/app/_components/header/PageHeaderTitle";
 import { BASE_URL, ROUTES } from "@/lib/constants";
 import { genres } from "@/lib/movies/movies";
 import { Metadata } from "next";
+import { preload } from "react-dom";
 import PageHeaderTag from "../_components/header/PageHeaderTag";
 import PageWrapper from "../_components/header/PageWrapper";
 import Movies from "./_components/Movies";
@@ -28,6 +29,9 @@ export const metadata: Metadata = {
 };
 
 export default function Page() {
+  // The grid filters this list in the browser; start downloading it with the HTML.
+  preload(ROUTES.movieData.list, { as: "fetch", crossOrigin: "anonymous" });
+
   return (
     <PageWrapper>
       <PageHeader>

@@ -4,7 +4,7 @@ import { Form } from "@/app/_components/ui/form";
 import {
   MovieFilters,
   movieFilterSchema,
-  MovieWithMetadata,
+  MovieListItem,
 } from "@/lib/movies/types";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useState } from "react";
@@ -32,7 +32,7 @@ export default function Movies({ genres }: Props) {
     },
   });
 
-  const [openMovie, setOpenMovie] = useState<MovieWithMetadata>();
+  const [openMovie, setOpenMovie] = useState<MovieListItem>();
 
   return (
     <div className="animate-in fade-in flex flex-col gap-6 duration-1000">

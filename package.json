@@ -6,13 +6,15 @@
     "node": "24.x"
   },
   "scripts": {
+    "predev": "tsx scripts/build-movies-data.ts",
     "dev": "next dev",
+    "prebuild": "tsx scripts/build-movies-data.ts",
     "build": "next build",
     "start": "next start",
     "lint": "oxlint",
     "test": "vitest run",
     "typecheck": "next typegen && tsc --noEmit",
-    "resume:pdf": "next build && tsx scripts/build-resume-pdf.ts",
+    "resume:pdf": "npm run build && tsx scripts/build-resume-pdf.ts",
     "preview": "opennextjs-cloudflare build && opennextjs-cloudflare preview",
     "deploy": "opennextjs-cloudflare build && opennextjs-cloudflare deploy",
     "cf-typegen": "wrangler types --env-interface CloudflareEnv cloudflare-env.d.ts"

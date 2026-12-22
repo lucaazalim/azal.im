@@ -37,7 +37,7 @@ In addition, the following libraries are used for specific functionalities:
 The site runs on **Cloudflare Workers** (worker `azal-im`), built with the
 [OpenNext Cloudflare adapter](https://opennext.js.org/cloudflare). Every push to `main` is verified and then
 deployed by `.github/workflows/ci.yml`. Almost everything is prerendered at build time, Open Graph images
-included; only the contact form (`app/api/contact`) and the movies API (`app/api/movies`) run on the Worker.
+included; only the contact form (`app/api/contact`) runs on the Worker. The movies page loads its list from `public/data/` (written before every build by `scripts/build-movies-data.ts`) and filters it in the browser.
 The YouTube playlists are fetched at build time, so they refresh on every deploy. Run `npm run preview` to
 build and serve the Worker locally, and `npm run deploy` to deploy by hand.
 
@@ -53,8 +53,7 @@ app
     └── ui
     (home)
     api
-    ├── movies
-    └── og
+    └── contact
     blog
     academics
     movies
@@ -82,7 +81,6 @@ public
 | `app/_components/ui`        | Shadcn/UI components.                                   |
 | `app/(home)`                | Homepage components and layout.                         |
 | `app/api`                   | API routes for server-side functionality.               |
-| `app/api/movies`            | Endpoint for fetching movies data.                      |
 | `app/blog`                  | Blog components, pages and layout.                      |
 | `app/contact`               | Contact page components and layout.                     |
 | `app/resume`                | Resume page components and layout.                      |

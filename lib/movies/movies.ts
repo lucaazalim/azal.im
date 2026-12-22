@@ -1,12 +1,11 @@
 import rawMetadata from "@/data/movies-metadata.json";
 import rawMovies from "@/data/movies.json";
 import { loadCollection } from "@/lib/data/load";
-import { PaginatedResponse } from "../types";
 import { findMovieMetadata } from "./helpers";
 import {
   Movie,
+  MovieListItem,
   movieMetadataSchema,
-  MoviesRequest,
   movieSchema,
   MovieWithMetadata,
 } from "./types";
@@ -75,58 +74,35 @@ export function assertNoDuplicateMovies(movies: Movie[]): void {
   }
 }
 
-export function getMovies({
-  cursor,
-  limit = 10,
-  title,
-  type,
-  stars,
-  genre,
-  runtime,
-}: MoviesRequest): PaginatedResponse<MovieWithMetadata> {
-  let filteredMovies = [...moviesWithMetadata];
+/**
+ * The data the /movies page loads in the browser: the movie list, and the
+ * overviews aligned with it by `id` (kept apart because they are most of the
+ * weight and only the details sheet shows them).
+ */
+export function buildMovieData(
+  movies: MovieWithMetadata[] = moviesWithMetadata,
+): { list: MovieListItem[]; overviews: string[] } {
+  const list = movies.map(
+    ({ title, year, type, stars, platform, watchedAt, metadata }, id) => ({
+      id,
+      title,
+      year,
+      type,
+      stars,
+      platform,
+      watchedAt: watchedAt && formatYearMonth(watchedAt),
+      posterPath: metadata.poster_path,
+      backdropPath: metadata.backdrop_path,
+      releaseYear: metadata.release_date.getUTCFullYear(),
+      runtime: metadata.runtime,
+      genres: metadata.genres,
+    }),
+  );
 
-  if (title) {
-    const searchTitle = title.toLowerCase();
-    filteredMovies = filteredMovies.filter((movie) =>
-      movie.title.toLowerCase().includes(searchTitle),
-    );
-  }
+  return { list, overviews: movies.map((movie) => movie.metadata.overview) };
+}
 
-  if (type) {
-    filteredMovies = filteredMovies.filter((movie) => movie.type === type);
-  }
-
-  if (stars) {
-    filteredMovies = filteredMovies.filter((movie) => movie.stars === stars);
-  }
-
-  if (genre) {
-    filteredMovies = filteredMovies.filter((movie) =>
-      movie.metadata.genres.includes(genre),
-    );
-  }
-
-  const runtimeMin = runtime?.min;
-  const runtimeMax = runtime?.max;
-
-  if (runtimeMin !== undefined && runtimeMin > 0) {
-    filteredMovies = filteredMovies.filter(
-      ({ metadata: { runtime: movieRuntime } }) =>
-        movieRuntime !== null && movieRuntime >= runtimeMin,
-    );
-  }
-
-  if (runtimeMax !== undefined) {
-    filteredMovies = filteredMovies.filter(
-      ({ metadata: { runtime: movieRuntime } }) =>
-        movieRuntime !== null && movieRuntime <= runtimeMax,
-    );
-  }
-
-  return {
-    data: filteredMovies.slice(cursor, cursor + limit),
-    nextCursor: Math.min(cursor + limit, filteredMovies.length),
-    hasMore: cursor + limit < filteredMovies.length,
-  };
+function formatYearMonth(date: Date): string {
+  const month = String(date.getMonth() + 1).padStart(2, "0");
+  return `${date.getFullYear()}-${month}`;
 }

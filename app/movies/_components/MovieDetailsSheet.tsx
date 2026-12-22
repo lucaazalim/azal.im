@@ -5,21 +5,40 @@ import {
   SheetHeader,
   SheetTitle,
 } from "@/app/_components/ui/sheet";
-import { MovieWithMetadata } from "@/lib/movies/types";
+import { Skeleton } from "@/app/_components/ui/skeleton";
+import { ROUTES } from "@/lib/constants";
+import { formatWatchedAt } from "@/lib/movies/filter";
+import { MovieListItem } from "@/lib/movies/types";
+import { useQuery } from "@tanstack/react-query";
 import Stars from "./Stars";
 
 type Props = {
-  movie: MovieWithMetadata | undefined;
+  movie: MovieListItem | undefined;
   onClose: () => void;
 };
 
 export default function MovieDetailsSheet({ movie, onClose }: Props) {
-  const imagePath = movie?.metadata.backdrop_path
-    ? `https://image.tmdb.org/t/p/w1280${movie.metadata.backdrop_path}`
+  // Overviews are most of the movie data, so they load only once a sheet opens.
+  const overviews = useQuery({
+    queryKey: ["movie-overviews"],
+    queryFn: async () => {
+      const response = await fetch(ROUTES.movieData.overviews);
+      if (!response.ok) {
+        throw new Error(`Failed to fetch overviews (${response.status})`);
+      }
+      return response.json() as Promise<string[]>;
+    },
+    enabled: !!movie,
+    staleTime: Infinity,
+  });
+  const overview = movie && overviews.data?.[movie.id];
+
+  const imagePath = movie?.backdropPath
+    ? `https://image.tmdb.org/t/p/w1280${movie.backdropPath}`
     : null;
 
-  const runtime = movie?.metadata.runtime
-    ? `${Math.floor(movie.metadata.runtime / 60)}h ${movie.metadata.runtime % 60}m`
+  const runtime = movie?.runtime
+    ? `${Math.floor(movie.runtime / 60)}h ${movie.runtime % 60}m`
     : undefined;
 
   return (
@@ -28,9 +47,7 @@ export default function MovieDetailsSheet({ movie, onClose }: Props) {
         <SheetHeader className="-z-5 px-0 pt-36 lg:pt-90">
           <SheetTitle className="space-x-2 text-2xl sm:text-4xl">
             <span>{movie?.title}</span>
-            <span className="font-thin">
-              ({movie && new Date(movie.metadata.release_date).getFullYear()})
-            </span>
+            <span className="font-thin">({movie?.releaseYear})</span>
           </SheetTitle>
         </SheetHeader>
         <div className="object-contain object-top">
@@ -48,20 +65,22 @@ export default function MovieDetailsSheet({ movie, onClose }: Props) {
         <div className="space-y-10">
           <div className="z-50 grid grid-cols-1 gap-12 xl:grid-cols-[2fr_1fr]">
             <div className="space-y-8">
-              {movie?.metadata.overview && (
-                <p className="text-foreground/70">{movie?.metadata.overview}</p>
+              {overviews.isPending ? (
+                <div className="space-y-2">
+                  <Skeleton className="h-4 w-full" />
+                  <Skeleton className="h-4 w-full" />
+                  <Skeleton className="h-4 w-2/3" />
+                </div>
+              ) : (
+                overview && <p className="text-foreground/70">{overview}</p>
               )}
-              {movie && <Stars stars={movie?.stars} />}
+              {movie && <Stars stars={movie.stars} />}
             </div>
             <div className="space-y-2">
               <div>
                 <span className="font-bold">Watched at: </span>
                 <span className="text-foreground/70">
-                  {movie?.watchedAt &&
-                    new Date(movie.watchedAt).toLocaleString("en-US", {
-                      month: "long",
-                      year: "numeric",
-                    })}
+                  {movie?.watchedAt && formatWatchedAt(movie.watchedAt)}
                 </span>
               </div>
               <div>
@@ -77,10 +96,10 @@ export default function MovieDetailsSheet({ movie, onClose }: Props) {
               <div className="flex flex-row gap-2">
                 <div className="inline-flex flex-wrap gap-x-1">
                   <span className="font-bold">Genres: </span>
-                  {movie?.metadata.genres.map((genre, index) => (
+                  {movie?.genres.map((genre, index) => (
                     <span key={genre} className="text-foreground/70">
                       {genre}
-                      {movie.metadata.genres.length != index + 1 && ","}
+                      {movie.genres.length != index + 1 && ","}
                     </span>
                   ))}
                 </div>

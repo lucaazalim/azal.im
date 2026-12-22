@@ -41,10 +41,10 @@ Tests live in `lib/**/*.test.ts` and run with `npm test`. Before considering a c
 
 - `app/` — App Router routes. Route-private components live in a `_components/` folder beside the route (e.g. `app/blog/_components/`). The homepage is the `app/(home)/` route group.
 - `app/_components/` — shared components; `app/_components/ui/` holds shadcn/ui primitives.
-- `app/api/` — route handlers: `contact` (sends email), `movies` (paginated movie list), `og` (Open Graph image generation).
+- `app/api/` — route handlers: `contact` (sends email).
 - `lib/` — domain logic grouped by feature (`movies/`, `blog/`, `academics/`, `projects/`, `experiences/`, `education/`, `awards/`, `resume/`, etc.), each typically with a `types.ts` (Zod schemas + inferred types) and loader/helper modules. `lib/constants.ts` holds env vars and the `ROUTES` helper; `lib/utils.ts` has `cn()` and search-param helpers; `lib/dates.ts` handles `YYYY-MM` dates and LinkedIn-style durations; `lib/rich-text.ts` parses the `**bold**` markers allowed in data files.
 - `data/` — content as static files: `movies.json`, `movies-metadata.json`, `courses.json`, `projects.json`, `experiences.json`, `education.json`, `awards.json`, `resume.json`, and `data/posts/*.mdx` for blog posts. Data is read from disk at module load (`process.cwd()` paths) and validated with Zod.
-- `scripts/` — standalone scripts run with `tsx` (e.g. `build-resume-pdf.ts`).
+- `scripts/` — standalone scripts run with `tsx` (e.g. `build-resume-pdf.ts`; `build-movies-data.ts` runs before `dev` and `build`).
 - `public/` — static assets.
 
 ## Conventions
@@ -64,6 +64,7 @@ Copy `.env.example` to `.env`. Keys: `BASE_URL`, `GOOGLE_CLOUD_API_KEY`, `TMDB_A
 ## Cloudflare Workers
 
 - **Build time over request time.** The Worker runs on the Workers Free plan (100k requests a day, 10 ms of CPU per request), and the incremental cache is read-only (Workers Static Assets): `revalidate` never refreshes a page, only a deploy does. Keep pages static; generate share images with `opengraph-image.tsx` files (prerendered, with `generateStaticParams` under dynamic segments), not with route handlers.
+- **Movies.** The /movies page fetches `public/data/movies.json` (and `movie-overviews.json` when a details sheet opens), written by `scripts/build-movies-data.ts` before `npm run dev` and `npm run build` (git-ignored), and filters it in the browser: static assets don't run the Worker.
 - **No filesystem at request time.** `data/` and `data/posts` are read during the build only. A route that runs on the Worker cannot read them with `fs`.
 - **Images.** `LoadingImage` sends remote images (TMDB, YouTube) unoptimized, since their CDNs already size them; local images go through the `IMAGES` binding.
 - **Contact form.** `app/api/contact` sends through the `EMAIL` binding. On the Free plan it can only send to verified destination addresses, and `CONTACT_EMAIL` (a Worker secret, set by CI from the `production` environment) is one. Locally, `wrangler dev` simulates the send.

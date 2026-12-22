@@ -1,5 +1,4 @@
 import { z } from "zod";
-import { paginatedRequestSchema } from "../types";
 
 export const MAX_MOVIE_STARS = 5;
 
@@ -28,7 +27,8 @@ export const movieSchema = z.object({
     .string()
     .regex(/^\d{2}-\d{4}$/)
     .transform((watchedAt) => {
-      return new Date(`01-${watchedAt}`);
+      const [month, year] = watchedAt.split("-").map(Number);
+      return new Date(year, month - 1, 1);
     })
     .optional(),
   title: z.string().min(1),
@@ -75,8 +75,25 @@ export const movieFilterSchema = z.object({
 
 export type MovieFilters = z.infer<typeof movieFilterSchema>;
 
-export const moviesRequestSchema = movieFilterSchema.and(
-  paginatedRequestSchema,
-);
-
-export type MoviesRequest = z.infer<typeof moviesRequestSchema>;
+/**
+ * A movie as the /movies page receives it, in the static file that
+ * `scripts/build-movies-data.ts` writes at build time: what the cards, the
+ * filters and the details sheet need. Overviews live in a separate file,
+ * aligned by `id`, and load only when the details sheet opens.
+ */
+export type MovieListItem = {
+  /** Position in the list, and index of the movie's overview. */
+  id: number;
+  title: string;
+  year: number;
+  type: Movie["type"];
+  stars: number;
+  platform?: Movie["platform"];
+  /** `YYYY-MM`. */
+  watchedAt?: string;
+  posterPath: string | null;
+  backdropPath: string | null;
+  releaseYear: number;
+  runtime: number | null;
+  genres: string[];
+};

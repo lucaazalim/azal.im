@@ -15,3 +15,6 @@ lighthouse-report.json
 /.open-next
 /.wrangler
 .dev.vars*
+
+# Movie data, written by scripts/build-movies-data.ts
+/public/data

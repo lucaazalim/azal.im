@@ -1,47 +1,77 @@
-import { describe, expect, it } from "vitest";
+import { filterMovies, formatWatchedAt } from "@/lib/movies/filter";
 import {
   assertNoDuplicateMovies,
-  getMovies,
+  buildMovieData,
   moviesWithMetadata,
 } from "@/lib/movies/movies";
+import { describe, expect, it } from "vitest";
 
-describe("getMovies", () => {
-  it("paginates using cursor and limit", () => {
-    const result = getMovies({ cursor: 0, limit: 5 });
+const { list, overviews } = buildMovieData();
 
-    expect(result.data).toHaveLength(5);
-    expect(result.nextCursor).toBe(5);
-    expect(result.hasMore).toBe(true);
+describe("buildMovieData", () => {
+  it("lists every movie with an overview aligned by id", () => {
+    expect(list).toHaveLength(moviesWithMetadata.length);
+    expect(overviews).toHaveLength(list.length);
+    list.forEach((movie, index) => {
+      expect(movie.id).toBe(index);
+      expect(overviews[movie.id]).toBe(
+        moviesWithMetadata[index].metadata.overview,
+      );
+    });
   });
 
-  it("returns an empty page once the cursor is past the end", () => {
-    const result = getMovies({
-      cursor: moviesWithMetadata.length,
-      limit: 5,
-    });
+  it("keeps the watched month as YYYY-MM", () => {
+    const watched = list.filter((movie) => movie.watchedAt);
+    expect(watched.length).toBeGreaterThan(0);
+    for (const movie of watched) {
+      expect(movie.watchedAt).toMatch(/^\d{4}-\d{2}$/);
+    }
+  });
+});
 
-    expect(result.data).toEqual([]);
-    expect(result.hasMore).toBe(false);
+describe("filterMovies", () => {
+  it("returns every movie without filters", () => {
+    expect(filterMovies(list, {})).toHaveLength(list.length);
   });
 
   it("filters by exact star rating", () => {
-    const result = getMovies({ cursor: 0, limit: 10, stars: 5 });
+    const result = filterMovies(list, { stars: 5 });
 
-    expect(result.data.length).toBeGreaterThan(0);
-    for (const movie of result.data) {
+    expect(result.length).toBeGreaterThan(0);
+    for (const movie of result) {
       expect(movie.stars).toBe(5);
     }
   });
 
   it("filters by title substring, case-insensitively", () => {
-    const target = moviesWithMetadata[0].title;
+    const target = list[0].title;
 
-    const result = getMovies({ cursor: 0, limit: 10, title: target });
+    const result = filterMovies(list, { title: target.toUpperCase() });
 
-    expect(result.data.length).toBeGreaterThan(0);
-    for (const movie of result.data) {
+    expect(result.length).toBeGreaterThan(0);
+    for (const movie of result) {
       expect(movie.title.toLowerCase()).toContain(target.toLowerCase());
     }
+  });
+
+  it("filters by genre and runtime range", () => {
+    const result = filterMovies(list, {
+      genre: "Drama",
+      runtime: { min: 90, max: 120 },
+    });
+
+    expect(result.length).toBeGreaterThan(0);
+    for (const movie of result) {
+      expect(movie.genres).toContain("Drama");
+      expect(movie.runtime).toBeGreaterThanOrEqual(90);
+      expect(movie.runtime).toBeLessThanOrEqual(120);
+    }
+  });
+});
+
+describe("formatWatchedAt", () => {
+  it("names the month and year", () => {
+    expect(formatWatchedAt("2014-07")).toBe("July 2014");
   });
 });
 

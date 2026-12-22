@@ -1,18 +1,18 @@
 "use client";
 
 import LoadingImage from "@/app/_components/LoadingImage";
-import { MovieWithMetadata } from "@/lib/movies/types";
+import { MovieListItem } from "@/lib/movies/types";
 import { ImageOff } from "lucide-react";
 import Stars from "./Stars";
 
 type ShowCardProps = {
-  movie: MovieWithMetadata;
+  movie: MovieListItem;
   onClick: () => void;
 };
 
 export function MovieCard({ movie, onClick }: ShowCardProps) {
-  const imagePath = movie.metadata.poster_path
-    ? `https://image.tmdb.org/t/p/w200${movie.metadata.poster_path}`
+  const imagePath = movie.posterPath
+    ? `https://image.tmdb.org/t/p/w200${movie.posterPath}`
     : null;
 
   return (

@@ -1,6 +1,3 @@
-import { MoviesRequest } from "./movies/types";
-import { objectToSearchParams } from "./utils";
-
 export const BASE_URL = process.env.BASE_URL || "https://azal.im";
 export const CONTACT_EMAIL = process.env.CONTACT_EMAIL;
 /** Sender of the contact form's emails: an address on the Email Service sending domain mail.azal.im. */
@@ -35,11 +32,13 @@ export const ROUTES = {
   projects: (project?: ProjectSlug) =>
     project ? `/projects/${project}` : "/projects",
   contact: "/contact",
+  /** Static files in `public/data/`, written by `scripts/build-movies-data.ts` before every build. */
+  movieData: {
+    list: "/data/movies.json",
+    overviews: "/data/movie-overviews.json",
+  },
   api: {
     root: "/api",
-    movies: (request: MoviesRequest) => {
-      return `/api/movies?${objectToSearchParams(request)}`;
-    },
     contact: "/api/contact",
   },
   sitemap: "/sitemap.xml",
