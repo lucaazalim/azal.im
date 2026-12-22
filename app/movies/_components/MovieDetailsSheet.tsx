@@ -15,7 +15,7 @@ type Props = {
 
 export default function MovieDetailsSheet({ movie, onClose }: Props) {
   const imagePath = movie?.metadata.backdrop_path
-    ? `https://image.tmdb.org/t/p/original${movie.metadata.backdrop_path}`
+    ? `https://image.tmdb.org/t/p/w1280${movie.metadata.backdrop_path}`
     : null;
 
   const runtime = movie?.metadata.runtime

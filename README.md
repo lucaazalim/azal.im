@@ -32,6 +32,15 @@ In addition, the following libraries are used for specific functionalities:
 - **React Hook Form** – A library for managing forms in React applications.
 - **Shiki** – A library for syntax highlighting.
 
+## Hosting
+
+The site runs on **Cloudflare Workers** (worker `azal-im`), built with the
+[OpenNext Cloudflare adapter](https://opennext.js.org/cloudflare). Every push to `main` is verified and then
+deployed by `.github/workflows/ci.yml`. Almost everything is prerendered at build time, Open Graph images
+included; only the contact form (`app/api/contact`) and the movies API (`app/api/movies`) run on the Worker.
+The YouTube playlists are fetched at build time, so they refresh on every deploy. Run `npm run preview` to
+build and serve the Worker locally, and `npm run deploy` to deploy by hand.
+
 ---
 
 ## Directory Structure
@@ -74,7 +83,6 @@ public
 | `app/(home)`                | Homepage components and layout.                         |
 | `app/api`                   | API routes for server-side functionality.               |
 | `app/api/movies`            | Endpoint for fetching movies data.                      |
-| `app/api/og`                | Open Graph image generation API for the blog.           |
 | `app/blog`                  | Blog components, pages and layout.                      |
 | `app/contact`               | Contact page components and layout.                     |
 | `app/resume`                | Resume page components and layout.                      |

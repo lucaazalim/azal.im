@@ -82,21 +82,13 @@ export const metadata: Metadata = {
     title: "Luca Azalim - Software Engineer",
     description:
       "Software Engineer passionate about building scalable applications and sharing knowledge through writing and open source contributions.",
-    images: [
-      {
-        url: ROUTES.api.og("Luca Azalim", "Software Engineer"),
-        width: 1200,
-        height: 630,
-        alt: "Luca Azalim - Software Engineer",
-      },
-    ],
+    // The image comes from app/opengraph-image.tsx, prerendered at build time.
   },
   twitter: {
     card: "summary_large_image",
     title: "Luca Azalim - Software Engineer",
     description:
       "Software Engineer passionate about building scalable applications and sharing knowledge through writing and open source contributions.",
-    images: [ROUTES.api.og("Luca Azalim", "Software Engineer")],
     creator: "@lucaazalim",
   },
 };

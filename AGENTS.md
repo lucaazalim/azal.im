@@ -17,7 +17,8 @@ Personal website (azal.im) built with Next.js App Router. Sections: homepage (ex
 - **Oxlint** for linting (`.oxlintrc.json`) and **Prettier** for formatting.
 - **Zod** for schema validation, **TanStack Query** for client data-fetching, **React Hook Form** for forms.
 - **Shiki** / `rehype-pretty-code` for code highlighting, **next-mdx-remote-client** for MDX blog posts.
-- **Nodemailer** (Gmail) for the contact form, **TMDB** + **Google Cloud Translation** APIs for movie data.
+- **Cloudflare Email Service** (the Worker's `EMAIL` binding, sender `contact@mail.azal.im`) for the contact form, **TMDB** + **Google Cloud Translation** APIs for movie data.
+- Hosted on **Cloudflare Workers** (worker `azal-im`) through the **OpenNext** adapter (`wrangler.jsonc`, `open-next.config.ts`); on Vercel until 22/12/2026.
 
 ## Commands
 
@@ -29,6 +30,9 @@ npm run lint       # oxlint (Next.js, React, jsx-a11y and import rules)
 npm run typecheck  # next typegen (writes next-env.d.ts + route types), then tsc --noEmit (TypeScript 7 native compiler)
 npm test           # vitest run
 npm run resume:pdf # build, then print /resume to public/resume/<pdf> with local Chrome
+npm run preview    # OpenNext build, then serve the Worker locally (wrangler dev)
+npm run deploy     # OpenNext build, then deploy the Worker (CI does this on every push to main)
+npm run cf-typegen # regenerate cloudflare-env.d.ts after changing wrangler.jsonc
 ```
 
 Tests live in `lib/**/*.test.ts` and run with `npm test`. Before considering a change done, run `npm run lint` and `npm run typecheck`, and, for non-trivial changes, `npm run build` (the project uses `noEmit`, so types are only checked by `typecheck` and `build`).
@@ -55,7 +59,15 @@ Tests live in `lib/**/*.test.ts` and run with `npm test`. Before considering a c
 
 ## Environment
 
-Copy `.env.example` to `.env`. Keys: `BASE_URL`, `GOOGLE_CLOUD_API_KEY`, `TMDB_API_KEY`, `GMAIL_USER`, `GMAIL_APP_PASSWORD`, `CONTACT_EMAIL`. The contact form, movie metadata, and translation features depend on these; the site otherwise runs without them.
+Copy `.env.example` to `.env`. Keys: `BASE_URL`, `GOOGLE_CLOUD_API_KEY`, `TMDB_API_KEY`, `CONTACT_EMAIL`. The contact form, movie metadata, and translation features depend on these; the site otherwise runs without them.
+
+## Cloudflare Workers
+
+- **Build time over request time.** The Worker runs on the Workers Free plan (100k requests a day, 10 ms of CPU per request), and the incremental cache is read-only (Workers Static Assets): `revalidate` never refreshes a page, only a deploy does. Keep pages static; generate share images with `opengraph-image.tsx` files (prerendered, with `generateStaticParams` under dynamic segments), not with route handlers.
+- **No filesystem at request time.** `data/` and `data/posts` are read during the build only. A route that runs on the Worker cannot read them with `fs`.
+- **Images.** `LoadingImage` sends remote images (TMDB, YouTube) unoptimized, since their CDNs already size them; local images go through the `IMAGES` binding.
+- **Contact form.** `app/api/contact` sends through the `EMAIL` binding. On the Free plan it can only send to verified destination addresses, and `CONTACT_EMAIL` (a Worker secret, set by CI from the `production` environment) is one. Locally, `wrangler dev` simulates the send.
+- **Deploy.** `.github/workflows/ci.yml` deploys `main` with `CLOUDFLARE_API_TOKEN` (an "Edit Cloudflare Workers" token, `production` environment). The custom domain `azal.im` is attached to the Worker in Cloudflare; a redirect rule sends `www.azal.im` to it.
 
 ## Experience, education, awards, and resume
 

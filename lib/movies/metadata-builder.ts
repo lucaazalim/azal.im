@@ -79,7 +79,7 @@ async function searchMovieInTMDB({
     throw new Error(`HTTP error! status: ${response.status}`);
   }
 
-  const data = await response.json();
+  const data = (await response.json()) as { results?: TMDBEntry[] };
   return data.results?.[0] || null;
 }
 
@@ -116,7 +116,9 @@ async function fetchTMDBGenres(
     throw new Error(`HTTP error! status: ${response.status}`);
   }
 
-  const data = await response.json();
+  const data = (await response.json()) as {
+    genres?: { id: number; name: string }[];
+  };
   return data.genres || [];
 }
 

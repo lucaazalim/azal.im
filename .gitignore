@@ -11,3 +11,7 @@ next-env.d.ts
 
 # reports
 lighthouse-report.json
+# Cloudflare Workers (OpenNext)
+/.open-next
+/.wrangler
+.dev.vars*

@@ -2,9 +2,12 @@ import { MoviesRequest } from "./movies/types";
 import { objectToSearchParams } from "./utils";
 
 export const BASE_URL = process.env.BASE_URL || "https://azal.im";
-export const GMAIL_USER = process.env.GMAIL_USER;
-export const GMAIL_APP_PASSWORD = process.env.GMAIL_APP_PASSWORD;
 export const CONTACT_EMAIL = process.env.CONTACT_EMAIL;
+/** Sender of the contact form's emails: an address on the Email Service sending domain mail.azal.im. */
+export const CONTACT_SENDER = {
+  email: "contact@mail.azal.im",
+  name: "azal.im",
+};
 export const TMDB_API_KEY = process.env.TMDB_API_KEY;
 export const GOOGLE_CLOUD_API_KEY = process.env.GOOGLE_CLOUD_API_KEY;
 
@@ -34,9 +37,6 @@ export const ROUTES = {
   contact: "/contact",
   api: {
     root: "/api",
-    og: (title: string, description?: string) => {
-      return `/api/og?title=${encodeURIComponent(title)}&description=${encodeURIComponent(description || "")}`;
-    },
     movies: (request: MoviesRequest) => {
       return `/api/movies?${objectToSearchParams(request)}`;
     },

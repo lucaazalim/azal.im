@@ -11,7 +11,7 @@ import PlaylistSelector from "../_components/PlaylistSelector";
 import VideoGrid from "../_components/VideoGrid";
 
 export const dynamicParams = false;
-export const revalidate = 300;
+// Fully static: the playlists are fetched from YouTube at build time and refresh on every deploy.
 
 export async function generateStaticParams() {
   return PLAYLISTS.map((playlist) => ({

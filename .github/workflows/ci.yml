@@ -1,8 +1,12 @@
+# Verifies every push and pull request. On main, once verify passes, the site is built with OpenNext
+# and deployed to Cloudflare Workers (worker `azal-im`, served at azal.im). Everything but the
+# contact form and the movies API is prerendered, so the deploy also refreshes the YouTube playlists.
 name: CI
 on:
   push:
     branches: [main]
   pull_request:
+  workflow_dispatch:
 
 jobs:
   verify:
@@ -19,6 +23,7 @@ jobs:
       - run: npm test
 
   build:
+    if: github.event_name == 'pull_request'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -27,6 +32,33 @@ jobs:
           node-version: 24
           cache: npm
       - run: npm ci
-      - run: npm run build
+      - run: npx opennextjs-cloudflare build
         env:
           GOOGLE_CLOUD_API_KEY: ${{ secrets.GOOGLE_CLOUD_API_KEY }}
+
+  deploy:
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    needs: verify
+    runs-on: ubuntu-latest
+    environment: production
+    concurrency:
+      group: deploy
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npx opennextjs-cloudflare build
+        env:
+          GOOGLE_CLOUD_API_KEY: ${{ secrets.GOOGLE_CLOUD_API_KEY }}
+      # The Worker's secrets travel with each version, so a deploy never drops them.
+      - run: printf 'CONTACT_EMAIL=%s\n' "$CONTACT_EMAIL" > "$RUNNER_TEMP/worker-secrets.env"
+        env:
+          CONTACT_EMAIL: ${{ secrets.CONTACT_EMAIL }}
+      - run: npx opennextjs-cloudflare deploy -- --secrets-file "$RUNNER_TEMP/worker-secrets.env"
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: 3922754d1a173504f7b9d37bfec89449

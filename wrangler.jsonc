@@ -1,0 +1,15 @@
+// azal.im on Cloudflare Workers, built by OpenNext (`npm run deploy`; CI deploys every push to main).
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "azal-im",
+  "main": ".open-next/worker.js",
+  "compatibility_date": "2026-12-01",
+  "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
+  "assets": { "directory": ".open-next/assets", "binding": "ASSETS" },
+  "services": [{ "binding": "WORKER_SELF_REFERENCE", "service": "azal-im" }],
+  // Optimizes local images for next/image (remote ones skip it: see LoadingImage).
+  "images": { "binding": "IMAGES" },
+  // The contact form's emails (app/api/contact). CONTACT_EMAIL is a Worker secret.
+  "send_email": [{ "name": "EMAIL", "allowed_sender_addresses": ["contact@mail.azal.im"] }],
+  "observability": { "enabled": true }
+}

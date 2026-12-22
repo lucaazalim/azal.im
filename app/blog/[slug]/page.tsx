@@ -44,14 +44,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       type: "article",
       title: post.metadata.title,
       description: post.metadata.description,
-      images: [
-        {
-          url: ROUTES.api.og(post.metadata.title, post.metadata.description),
-          width: 1200,
-          height: 630,
-          alt: post.metadata.title,
-        },
-      ],
+      // The image comes from ./opengraph-image.tsx, prerendered at build time.
       url: url,
       siteName: "Blog",
       locale: "pt_BR",

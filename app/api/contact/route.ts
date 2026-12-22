@@ -1,21 +1,21 @@
 import {
   BASE_URL,
   CONTACT_EMAIL,
-  GMAIL_APP_PASSWORD,
-  GMAIL_USER,
+  CONTACT_SENDER,
   ROUTES,
 } from "@/lib/constants";
 import { escapeHtml } from "@/lib/contact/escape";
 import { isRateLimited } from "@/lib/contact/rate-limit";
 import { contactSchema } from "@/lib/contact/types";
+import { getCloudflareContext } from "@opennextjs/cloudflare";
 import { NextRequest, NextResponse } from "next/server";
-import nodemailer from "nodemailer";
 import { z } from "zod";
 
 export async function POST(request: NextRequest) {
   try {
     // Best-effort per-instance rate limit, keyed by the caller's IP.
     const key =
+      request.headers.get("cf-connecting-ip") ??
       request.headers.get("x-forwarded-for")?.split(",")[0]?.trim() ??
       "unknown";
 
@@ -40,15 +40,6 @@ export async function POST(request: NextRequest) {
 
     const { name, email, subject, message } = result.data;
 
-    // Check if required environment variables exist
-    if (!GMAIL_USER || !GMAIL_APP_PASSWORD) {
-      console.error("Gmail credentials are not configured");
-      return NextResponse.json(
-        { error: "Email service not configured" },
-        { status: 500 },
-      );
-    }
-
     if (!CONTACT_EMAIL) {
       console.error("CONTACT_EMAIL is not configured");
       return NextResponse.json(
@@ -57,18 +48,11 @@ export async function POST(request: NextRequest) {
       );
     }
 
-    // Create nodemailer transporter for Gmail
-    const transporter = nodemailer.createTransport({
-      service: "gmail",
-      auth: {
-        user: GMAIL_USER,
-        pass: GMAIL_APP_PASSWORD,
-      },
-    });
-
-    // Send email using nodemailer
-    const info = await transporter.sendMail({
-      from: GMAIL_USER,
+    // Cloudflare Email Service, through the Worker's `EMAIL` binding (wrangler.jsonc). On the
+    // Workers Free plan it only sends to verified destination addresses, which CONTACT_EMAIL is.
+    const { env } = getCloudflareContext();
+    const info = await env.EMAIL.send({
+      from: CONTACT_SENDER,
       to: CONTACT_EMAIL,
       subject: `Contact Form: ${subject}`,
       html: `
