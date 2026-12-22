@@ -159,28 +159,6 @@
     }
   },
   {
-    "startedAt": "2024-01-01",
-    "endedAt": "2024-12-31",
-    "image": ["/projects/novas.png"],
-    "title": "Novas",
-    "subtitle": "Personal Project",
-    "description": "Novas is an open-source news website built with Next.js and TailwindCSS. It uses the News API to fetch the latest news from around the world.",
-    "skills": [
-      "JavaScript",
-      "SQL",
-      "MariaDB",
-      "Node.js",
-      "Sequelize",
-      "React",
-      "Next.js",
-      "TailwindCSS",
-      "Docker"
-    ],
-    "urls": {
-      "sourceCode": "https://github.com/lucaazalim/novas"
-    }
-  },
-  {
     "startedAt": "2023-01-01",
     "endedAt": "2023-12-31",
     "image": ["/projects/morada.png"],
