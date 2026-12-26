@@ -7,6 +7,8 @@ export const revalidate = 120;
 export default function MajorProgressBar() {
   const startDate = new Date("2023-01-01");
   const endDate = new Date("2026-12-31");
+  // A Server Component: the date is read once, when the page is rendered on the server.
+  // oxlint-disable-next-line react/purity
   const currentDate = new Date();
 
   // Calculate total duration in milliseconds

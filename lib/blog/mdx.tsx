@@ -2,20 +2,14 @@ import LoadingImage from "@/app/_components/LoadingImage";
 import * as tableComponents from "@/app/_components/ui/table";
 import { evaluate } from "next-mdx-remote-client/rsc";
 import Link from "next/link";
-import { ReactElement, ReactNode } from "react";
+import { ComponentProps, ReactElement } from "react";
 import rehypePrettyCode from "rehype-pretty-code";
 import rehypeUnwrapImages from "rehype-unwrap-images";
 import { createHeading, extractHeadings, PostHeading } from "./headings";
 import { PostMetadata, postMetadataSchema } from "./posts";
 
-type CustomLinkProps = {
-  href: string;
-  children: ReactNode;
-  [key: string]: any;
-};
-
-function CustomLink({ href, ...props }: CustomLinkProps) {
-  if (href.startsWith("/") || href.startsWith("#")) {
+function CustomLink({ href, ...props }: ComponentProps<"a">) {
+  if (href?.startsWith("/") || href?.startsWith("#")) {
     return (
       <Link href={href} {...props}>
         {props.children}
@@ -26,22 +20,21 @@ function CustomLink({ href, ...props }: CustomLinkProps) {
   return <a target="_blank" rel="noopener noreferrer" {...props} />;
 }
 
-type CustomImageProps = {
-  src: string;
-  alt: string;
-  [key: string]: any;
-};
+type CustomImageProps = Pick<ComponentProps<"img">, "src" | "alt" | "title">;
 
-function CustomImage({ alt, ...props }: CustomImageProps) {
+function CustomImage({ src, alt = "", ...props }: CustomImageProps) {
+  if (typeof src !== "string") return null;
+
   const className = "";
   let image: ReactElement;
 
-  if (props.src.startsWith("http")) {
+  if (src.startsWith("http")) {
     // eslint-disable-next-line @next/next/no-img-element
-    image = <img alt={alt} className={className} {...props} />;
+    image = <img src={src} alt={alt} className={className} {...props} />;
   } else {
     image = (
       <LoadingImage
+        src={src}
         width={650}
         height={650}
         alt={alt}

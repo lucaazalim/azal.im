@@ -19,7 +19,7 @@ export function textFromChildren(children: ReactNode): string {
 }
 
 export function createHeading(level: number) {
-  const Heading = ({ children }: { children: ReactNode }) => {
+  const Heading = ({ children }: { children?: ReactNode }) => {
     const slug = slugify(textFromChildren(children));
 
     return React.createElement(
